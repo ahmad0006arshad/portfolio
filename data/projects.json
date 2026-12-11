@@ -2,18 +2,9 @@
   {
     "id": "graphic-design",
     "title": "Pure Marketing Inc. — Graphic design, branding & print",
-    "category": "Marketing Website",
+    "category": "Website",
     "bio": "",
-    "tech": [
-      "Wordpress",
-      "Elementor",
-      "Photoshop",
-      "RankSEO",
-      "ChatGPT",
-      "HTML",
-      "CSS",
-      "JavaScript"
-    ],
+    "tech": [],
     "image": "assets/img/graphic-design.webp",
     "w": 900,
     "h": 1702,
@@ -78,30 +69,6 @@
     "w": 632,
     "h": 2560,
     "links": [],
-    "visible": true
-  },
-  {
-    "id": "et10-auction-cricket-auction-management--pn3",
-    "title": "ET10 Auction – Cricket Auction Management Platform",
-    "category": "Custom Web Application / Cricket Auction Management System",
-    "bio": "Developed a web-based cricket auction platform for managing player auctions across different ET10 seasons. The platform allows users to create and manage auctions, invite team owners through shareable links, and participate in live auction sessions. Implemented user authentication, auction creation, password-protected access, and auctioneer management to provide a streamlined auction experience.",
-    "tech": [
-      "JavaScript",
-      "HTML",
-      "CSS",
-      "Supabase",
-      "Cloudflare Workers",
-      "Claude"
-    ],
-    "image": "assets/uploads/projects/et10-auction-cricket-auction-management--pn3-mxi8ukrj.webp",
-    "w": 1400,
-    "h": 1733,
-    "links": [
-      {
-        "label": "et10.ahmad0006arshad.workers.dev",
-        "url": "https://et10.ahmad0006arshad.workers.dev/"
-      }
-    ],
     "visible": true
   }
 ]

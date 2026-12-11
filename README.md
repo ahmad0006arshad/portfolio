@@ -1,6 +1,6 @@
 # Muhammad Ahmed — Portfolio
 
-Static site (HTML, CSS, JavaScript) hosted on GitHub Pages. Content lives in `data/projects.json` and `data/designs.json`; you edit it from `/admin/`.
+Static site (HTML, CSS, JavaScript) hosted on GitHub Pages. Content lives in `data/projects.json`, `data/designs.json` and `data/videos.json`; you edit it from `/admin/`.
 
 ## Publish
 Repo **Settings → Pages**: Deploy from branch `main`, folder `/ (root)`. Site: `https://<username>.github.io/<repo>/`
@@ -18,3 +18,6 @@ Only someone holding a token with write access to the repo can publish. Keep the
 
 ## Local preview
 `python3 -m http.server` in this folder, then open http://localhost:8000 (opening index.html directly will not load the data files).
+
+## Videos
+GitHub can't host large video files. Upload the video to YouTube or Vimeo (unlisted is fine), then paste its link in the admin's **Video editing** tab. It plays inside the site's pop-up.
