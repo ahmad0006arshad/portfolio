@@ -99,15 +99,33 @@
     return build;
   }
 
-  function get(f){return fetch('data/'+f+'.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(a){return a.filter(function(i){return i.visible!==false})})}
+  // Content comes from the Supabase database (assets/config.js). If that is not set up yet, or is unreachable,
+  // it falls back to the last copy this browser saw, then to the old data/*.json files.
+  var PF=window.PF||{},DB=PF.url&&PF.key&&!/YOUR-/.test(PF.url),ALL=null;
+  function pub(p){return !p?'':/^(https?:|assets\/|\/)/.test(p)?p:PF.url+'/storage/v1/object/public/'+(PF.bucket||'media')+'/'+p}
+  function norm(r){return{id:r.id,kind:r.kind,title:r.title,category:r.category,bio:r.bio,tech:r.tech||[],links:r.links||[],image:pub(r.image),w:r.w,h:r.h,video:r.video,projectId:r.project_id||r.projectId,visible:r.visible!==false}}
+  function fromFiles(){
+    return Promise.all([['project','projects'],['design','designs'],['video','videos']].map(function(k){
+      return fetch('data/'+k[1]+'.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():[]}).catch(function(){return[]}).then(function(a){return a.map(function(x){x.kind=k[0];return norm(x)})});
+    })).then(function(a){return[].concat(a[0],a[1],a[2])});
+  }
+  function everything(){
+    if(ALL)return ALL;
+    if(!DB)return ALL=fromFiles();
+    return ALL=fetch(PF.url+'/rest/v1/items?select=id,kind,title,category,bio,tech,links,image,w,h,video,project_id,visible&order=position.asc',{headers:{apikey:PF.key}})
+      .then(function(r){if(!r.ok)throw 0;return r.json()})
+      .then(function(rows){try{localStorage.setItem('pf_cache',JSON.stringify(rows))}catch(e){}return rows.map(norm)})
+      .catch(function(){try{var c=JSON.parse(localStorage.getItem('pf_cache'));if(c&&c.length)return c.map(norm)}catch(e){}return fromFiles()});
+  }
+  function get(kind){return everything().then(function(a){return a.filter(function(i){return i.kind===kind&&i.visible!==false})})}
   function reveal(id){document.getElementById(id).hidden=false;document.getElementById('nav-'+id).hidden=false}
 
-  get('projects').then(function(a){
+  get('project').then(function(a){
     P=a;var w=document.getElementById('work');
     a.forEach(function(it,i){var s=tile(it,'shot');rv(s,'z',(i%3)*90);w.appendChild(s)});carousel(w);
   }).catch(function(){document.getElementById('work').textContent='Projects could not be loaded right now.'});
 
-  get('designs').then(function(a){
+  get('design').then(function(a){
     if(!a.length)return;reveal('design');
     var g=document.getElementById('designs'),f=document.getElementById('filters'),cats=[],up=null;
     a.forEach(function(it){if(it.category&&cats.indexOf(it.category)<0)cats.push(it.category);var s=tile(it,'dz');s.dataset.cat=it.category||'';rv(s,'z',(g.children.length%4)*90);g.appendChild(s)});
@@ -121,7 +139,7 @@
     });
   }).catch(function(){});
 
-  get('videos').then(function(a){
+  get('video').then(function(a){
     if(!a.length)return;reveal('video');
     var g=document.getElementById('videos');a.forEach(function(it,i){var s=tile(it,'vz');rv(s,'z',(i%3)*90);g.appendChild(s)});carousel(g);
   }).catch(function(){});
