@@ -1,1 +1,22 @@
-
+# Free Supabase projects are paused after a week of low activity.
+# This job reads one row from your database twice a week so that never happens.
+# Setup: repo Settings -> Secrets and variables -> Actions -> New repository secret:
+#   SUPABASE_URL  = your Project URL        SUPABASE_KEY = your publishable key
+name: Keep database awake
+on:
+  schedule:
+    - cron: '17 6 * * 1,4'
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Query the database
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
+        run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_KEY" ]; then
+            echo "::warning::Add the SUPABASE_URL and SUPABASE_KEY repository secrets (see SETUP.md)."; exit 0
+          fi
+          curl -fsS "$SUPABASE_URL/rest/v1/items?select=id&limit=1" -H "apikey: $SUPABASE_KEY"
