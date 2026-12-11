@@ -44,16 +44,50 @@
   d.addEventListener('click',function(e){if(e.target===d)d.close()});
   d.addEventListener('close',clearMedia);
 
-  // previous / next buttons for a scrolling row; hidden automatically when everything fits
-  function nav(track){
-    var n=el('div','cnav'),p=el('button',0,'‹'),x=el('button',0,'›');
-    p.type=x.type='button';p.setAttribute('aria-label','Previous');x.setAttribute('aria-label','Next');
-    n.appendChild(p);n.appendChild(x);track.parentNode.insertBefore(n,track.nextSibling);
-    function step(s){track.scrollBy({left:s*(track.clientWidth+(parseFloat(getComputedStyle(track).columnGap)||0)),behavior:'smooth'})}
-    p.onclick=function(){step(-1)};x.onclick=function(){step(1)};
-    function up(){p.disabled=track.scrollLeft<4;x.disabled=track.scrollLeft+track.clientWidth>=track.scrollWidth-4;n.classList.toggle('off',track.scrollWidth<=track.clientWidth+4)}
-    track.addEventListener('scroll',up,{passive:true});window.addEventListener('resize',up);setTimeout(up,60);
-    return up;
+  // scroll reveal
+  var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'}):null;
+  function rv(n,cls,delay){n.classList.add('rv');if(cls)n.classList.add(cls);if(delay)n.style.setProperty('--d',delay+'ms');if(io)io.observe(n);else n.classList.add('in')}
+  function all(sel,cls,step,per){document.querySelectorAll(sel).forEach(function(n,i){rv(n,cls,(i%(per||99))*step)})}
+  all('.about .small,.about .lead','',90);all('.about-grid h3','l',0);all('.about-grid .prose','r',120);
+  all('.services-head','',0);all('.cards article','',90,4);
+  all('.skills>*','',50,5);all('.experience h2','',0);all('.timeline','',0);all('.timeline>li','l',120,3);
+  all('.contact-intro','l',0);all('.form','r',100);all('.foot-main','',0);all('.foot-cols>div','',100);
+
+  // header shadow after scrolling, and load the code-band photo only when it is near
+  var nv=document.querySelector('.nav'),tk=0;
+  window.addEventListener('scroll',function(){if(tk)return;tk=requestAnimationFrame(function(){tk=0;nv.classList.toggle('sc',scrollY>8)})},{passive:true});
+  var cb=document.querySelector('.codeband');
+  if(io&&cb){var o2=new IntersectionObserver(function(es){if(es[0].isIntersecting){cb.classList.add('on');o2.disconnect()}},{rootMargin:'600px'});o2.observe(cb)}else if(cb)cb.classList.add('on');
+
+  // carousel: centered dots, auto-advance every 5s (pauses on hover, focus, touch, off-screen, open pop-up)
+  function carousel(track){
+    var box=el('div','dots'),btns=[],pages=1,cur=0,hold=false,seen=false,tm=0,rs=0;
+    track.parentNode.insertBefore(box,track.nextSibling);
+    function pw(){return track.clientWidth+(parseFloat(getComputedStyle(track).columnGap)||0)}
+    function go(i){track.scrollTo({left:Math.min(i*pw(),track.scrollWidth-track.clientWidth),behavior:RM?'auto':'smooth'})}
+    function sync(){
+      var max=track.scrollWidth-track.clientWidth,i=track.scrollLeft>=max-4?pages-1:Math.round(track.scrollLeft/pw());
+      cur=Math.max(0,Math.min(pages-1,i));btns.forEach(function(x,k){x.setAttribute('aria-current',String(k===cur))});
+    }
+    function build(){
+      var max=track.scrollWidth-track.clientWidth,n=max>4?Math.ceil(max/pw()-.02)+1:1;
+      if(n!==btns.length){
+        box.replaceChildren();btns=[];
+        for(var k=0;k<n;k++)(function(k){var x=el('button');x.type='button';x.setAttribute('aria-label','Go to slide '+(k+1)+' of '+n);x.onclick=function(){go(k);restart()};box.appendChild(x);btns.push(x)})(k);
+      }
+      pages=n;box.classList.toggle('off',n<2);sync();
+    }
+    function tick(){if(!hold&&seen&&!document.hidden&&!d.open&&pages>1)go(cur+1>=pages?0:cur+1)}
+    function restart(){clearInterval(tm);if(!RM)tm=setInterval(tick,5000)}
+    track.addEventListener('scroll',function(){if(rs)return;rs=requestAnimationFrame(function(){rs=0;sync()})},{passive:true});
+    var z=0;window.addEventListener('resize',function(){clearTimeout(z);z=setTimeout(build,150)});
+    ['pointerenter','focusin','touchstart'].forEach(function(ev){track.addEventListener(ev,function(){hold=true},{passive:true})});
+    ['pointerleave','focusout','touchend'].forEach(function(ev){track.addEventListener(ev,function(){hold=false;restart()},{passive:true})});
+    track.addEventListener('wheel',restart,{passive:true});
+    if(io)new IntersectionObserver(function(es){seen=es[0].isIntersecting}).observe(track);else seen=true;
+    restart();setTimeout(build,60);
+    return build;
   }
 
   function get(f){return fetch('data/'+f+'.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(a){return a.filter(function(i){return i.visible!==false})})}
@@ -61,14 +95,14 @@
 
   get('projects').then(function(a){
     P=a;var w=document.getElementById('work');
-    a.forEach(function(it){w.appendChild(tile(it,'shot'))});nav(w);
+    a.forEach(function(it,i){var s=tile(it,'shot');rv(s,'z',(i%3)*90);w.appendChild(s)});carousel(w);
   }).catch(function(){document.getElementById('work').textContent='Projects could not be loaded right now.'});
 
   get('designs').then(function(a){
     if(!a.length)return;reveal('design');
     var g=document.getElementById('designs'),f=document.getElementById('filters'),cats=[],up=null;
-    a.forEach(function(it){if(it.category&&cats.indexOf(it.category)<0)cats.push(it.category);var s=tile(it,'dz'+(it.fit==='whole'?' whole':''));s.dataset.cat=it.category||'';g.appendChild(s)});
-    up=nav(g);
+    a.forEach(function(it){if(it.category&&cats.indexOf(it.category)<0)cats.push(it.category);var s=tile(it,'dz'+(it.fit==='whole'?' whole':''));s.dataset.cat=it.category||'';rv(s,'z',(g.children.length%4)*90);g.appendChild(s)});
+    up=carousel(g);
     if(cats.length<2)return;
     ['All'].concat(cats).forEach(function(c,n){
       var x=el('button',n?'':'on',c);x.type='button';
@@ -80,7 +114,7 @@
 
   get('videos').then(function(a){
     if(!a.length)return;reveal('video');
-    var g=document.getElementById('videos');a.forEach(function(it){g.appendChild(tile(it,'vz'))});nav(g);
+    var g=document.getElementById('videos');a.forEach(function(it,i){var s=tile(it,'vz');rv(s,'z',(i%3)*90);g.appendChild(s)});carousel(g);
   }).catch(function(){});
 
   // Static hosting has no server to receive the form, so open the visitor's mail app with the message filled in.

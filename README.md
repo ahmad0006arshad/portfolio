@@ -21,3 +21,6 @@ Only someone holding a token with write access to the repo can publish. Keep the
 
 ## Videos
 GitHub can't host large video files. Upload the video to YouTube or Vimeo (unlisted is fine), then paste its link in the admin's **Video editing** tab. It plays inside the site's pop-up.
+
+## Performance notes
+Fonts are self-hosted in `assets/fonts/` (no Google Fonts request). `robots.txt` keeps `/admin/` out of search results. Keep uploaded images reasonable; the admin already resizes them to 1400px wide and converts to WebP.

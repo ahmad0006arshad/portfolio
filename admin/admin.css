@@ -1,3 +1,8 @@
+@font-face{font-family:'DM Sans';font-style:normal;font-weight:400;font-display:swap;src:url(../assets/fonts/dm-sans-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'DM Sans';font-style:normal;font-weight:500;font-display:swap;src:url(../assets/fonts/dm-sans-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'DM Sans';font-style:normal;font-weight:700;font-display:swap;src:url(../assets/fonts/dm-sans-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Playfair Display';font-style:normal;font-weight:700;font-display:swap;src:url(../assets/fonts/playfair-display-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Playfair Display';font-style:normal;font-weight:800;font-display:swap;src:url(../assets/fonts/playfair-display-latin-800-normal.woff2) format('woff2')}
 :root{--ink:#14262e;--mut:#4d6169;--teal:#2b93a6;--teal-d:#1d7586;--mint:#e4f5f7;--line:#bfdde3}
 *{box-sizing:border-box;margin:0}
 body{font:400 15px/1.6 'DM Sans',system-ui,sans-serif;color:var(--ink);background:var(--mint);min-height:100vh}

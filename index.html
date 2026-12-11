@@ -6,9 +6,11 @@
 <title>Muhammad Ahmed | WordPress Developer &amp; Web Designer</title>
 <meta name="description" content="Muhammad Ahmed builds modern, responsive WordPress and WooCommerce websites with clean design and solid development.">
 <link rel="icon" href="assets/img/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<script>document.documentElement.className='js'</script>
+<meta name="theme-color" content="#e4f5f7">
+<link rel="preload" href="assets/fonts/playfair-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/dm-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/img/hero.webp" as="image" type="image/webp" fetchpriority="high">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
@@ -33,7 +35,7 @@
       <li><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><a href="tel:03362909254">Call me for more information</a></li>
     </ul>
   </div>
-  <div class="hero-img"><img src="assets/img/hero.webp" alt="Laptop showing code beside a notebook and pen" width="670" height="670" fetchpriority="high"></div>
+  <div class="hero-img"><img src="assets/img/hero.webp" decoding="async" alt="Laptop showing code beside a notebook and pen" width="670" height="670" fetchpriority="high"></div>
 </section>
 
 <section class="about" id="about">
@@ -148,17 +150,17 @@
     <a class="big" href="#contact">Let’s Build</a>
   </div>
   <div class="foot-cols">
-    <div><h4>Social</h4>
+    <div><h3>Social</h3>
       <a href="https://www.instagram.com/ahmadarshadrko" rel="noopener">Instagram</a>
       <a href="http://facebook.com/ahmad.arshad.31149359" rel="noopener">Facebook</a>
       <a href="https://www.linkedin.com/in/muhammad-ahmed-arshad/" rel="noopener">LinkedIn</a>
       <a href="https://www.upwork.com/freelancers/~0145476b19e42c2f08?mp_source=share" rel="noopener">Upwork</a></div>
-    <div><h4>Services</h4><a href="#services">UI/UX Design</a><a href="#services">Web Development</a><a href="#services">App Development</a></div>
+    <div><h3>Services</h3><a href="#services">UI/UX Design</a><a href="#services">Web Development</a><a href="#services">App Development</a></div>
   </div>
   <p class="copy">Copyright © 2026 Ahmed Arshad | Web Developer</p>
 </footer>
 
 <dialog id="lb"><button class="close" aria-label="Close">×</button><p id="lbt"></p><div class="lbbody"><div class="lbimg"><img alt=""></div><div class="lbinfo" id="lbi"></div></div></dialog>
-<script src="assets/main.js"></script>
+<script src="assets/main.js" defer></script>
 </body>
 </html>
