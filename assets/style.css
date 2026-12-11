@@ -92,10 +92,10 @@ section{padding:96px max(24px,calc((100% - var(--w))/2))}
 .shot:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
 
 /* lightbox */
-dialog{margin:auto;border:0;padding:0;background:#fff;width:min(94vw,1080px);max-height:92vh;border-radius:8px;overflow:hidden}
+dialog{position:fixed;inset:0;margin:auto;height:fit-content;border:0;padding:0;background:#fff;width:min(94vw,1080px);max-height:92vh;border-radius:8px;overflow:hidden}
 dialog::backdrop{background:rgba(10,20,24,.78)}
 dialog[open]{display:flex;flex-direction:column}
-#lbt{padding:14px 56px 14px 20px;font-weight:700;font-size:.9rem;border-bottom:1px solid var(--line)}
+#lbt{padding:16px 64px 14px 22px;font-weight:700;font-size:.9rem;border-bottom:1px solid var(--line)}
 .lbbody{display:grid;grid-template-columns:1.5fr 1fr;flex:1;min-height:0}
 .lbbody:has(.lbinfo:empty){grid-template-columns:1fr}
 .lbimg{overflow:auto}
@@ -107,7 +107,8 @@ dialog[open]{display:flex;flex-direction:column}
 .chips{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px;margin-bottom:1.2rem}
 .chips li{background:var(--mint2);color:#155a68;font-size:.78rem;font-weight:500;padding:3px 11px;border-radius:99px}
 .lbinfo .ext,.lbinfo .rel{display:block;font:700 .82rem 'DM Sans',sans-serif;color:var(--teal-d);margin-top:.5rem;background:none;border:0;padding:0;cursor:pointer;text-align:left;text-decoration:underline}
-.close{position:absolute;right:8px;top:6px;width:40px;height:40px;border:0;background:none;font-size:2rem;line-height:1;cursor:pointer}
+.close{position:absolute;right:12px;top:10px;z-index:3;width:38px;height:38px;padding:0;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:1.5rem;line-height:1;cursor:pointer;box-shadow:0 4px 14px -6px rgba(20,38,46,.5);transition:background .2s}
+.close:hover{background:var(--mint)}
 
 /* carousels: graphic design (4 per view, 2x2 on phones), video, and website portfolio on phones */
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:32px}
@@ -199,11 +200,15 @@ footer{background:var(--mint);padding:90px max(24px,calc((100% - var(--w))/2)) 2
 @keyframes zoom{from{transform:scale(.9)}}
 @keyframes pop{from{opacity:0;transform:translateY(14px) scale(.96)}}
 @keyframes fade{from{opacity:0}}
+@keyframes popout{to{opacity:0;transform:translateY(10px) scale(.97)}}
+@keyframes fadeout{to{opacity:0}}
 .hero-text>*{animation:rise .8s cubic-bezier(.22,.7,.2,1) both}
 .hero-text>:nth-child(2){animation-delay:.08s}.hero-text>:nth-child(3){animation-delay:.16s}.hero-text>:nth-child(4){animation-delay:.24s}
 .hero-img{animation:zoom 1s cubic-bezier(.22,.7,.2,1) both}
 dialog[open]{animation:pop .35s cubic-bezier(.22,.7,.2,1)}
 dialog[open]::backdrop{animation:fade .35s}
+dialog.out{animation:popout .25s ease-in forwards}
+dialog.out::backdrop{animation:fadeout .25s ease-in forwards}
 .js .rv{opacity:0;transform:translateY(30px);transition:opacity .8s cubic-bezier(.22,.7,.2,1) var(--d,0s),transform .8s cubic-bezier(.22,.7,.2,1) var(--d,0s)}
 .js .rv.l{transform:translateX(-36px)}.js .rv.r{transform:translateX(36px)}.js .rv.z{transform:scale(.92)}
 .js .rv.in{opacity:1;transform:none}

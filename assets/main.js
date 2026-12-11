@@ -40,8 +40,17 @@
     else s.setAttribute('aria-label',it.title);
     s.onclick=function(){show(it)};return s;
   }
-  d.querySelector('.close').addEventListener('click',function(){d.close()});
-  d.addEventListener('click',function(e){if(e.target===d)d.close()});
+  // fade out, then close; used by the X button, a click on the dark backdrop, and Esc
+  function closeLb(){
+    if(!d.open||d.classList.contains('out'))return;
+    if(RM){d.close();return}
+    function done(){if(!d.classList.contains('out'))return;d.classList.remove('out');d.close()}
+    d.classList.add('out');d.addEventListener('animationend',function f(ev){if(ev.target!==d)return;d.removeEventListener('animationend',f);done()});
+    setTimeout(done,450);
+  }
+  d.querySelector('.close').addEventListener('click',closeLb);
+  d.addEventListener('click',function(e){if(e.target===d)closeLb()});
+  d.addEventListener('cancel',function(e){e.preventDefault();closeLb()});
   d.addEventListener('close',clearMedia);
 
   // scroll reveal
