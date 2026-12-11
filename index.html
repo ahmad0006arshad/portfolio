@@ -11,7 +11,7 @@
 <link rel="preload" href="assets/fonts/playfair-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/dm-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/img/hero.webp" as="image" type="image/webp" fetchpriority="high">
-<link rel="stylesheet" href="assets/style.css?v=4">
+<link rel="stylesheet" href="assets/style.css?v=5">
 </head>
 <body>
 <a class="skip" href="#about">Skip to content</a>
@@ -132,13 +132,15 @@
     <h2>Send me a message</h2>
     <p>Whether you wish to discuss new ideas or have a project for me, simply fill this form and I’ll get back to you soon.</p>
   </div>
-  <form id="form" class="form" action="mailto:ahmad0006arshad@gmail.com" method="post" enctype="text/plain">
+  <form id="form" class="form" action="mailto:ahmad0006arshad@gmail.com" method="post" enctype="text/plain" data-web3forms-key="">
     <div class="row">
       <label>First name<input name="first" required autocomplete="given-name"></label>
       <label>Last name<input name="last" required autocomplete="family-name"></label>
     </div>
     <label>Email<input type="email" name="email" required autocomplete="email"></label>
     <label>Message<textarea name="message" rows="5" required></textarea></label>
+    <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <p class="fstat" id="fstat" role="status"></p>
     <button type="submit">Send message</button>
   </form>
 </section>
@@ -161,6 +163,6 @@
 </footer>
 
 <dialog id="lb"><button class="close" aria-label="Close">×</button><p id="lbt"></p><div class="lbbody"><div class="lbimg"><img alt=""></div><div class="lbinfo" id="lbi"></div></div></dialog>
-<script src="assets/main.js?v=4" defer></script>
+<script src="assets/main.js?v=5" defer></script>
 </body>
 </html>

@@ -108,8 +108,7 @@ function edit(i){
   '<label>Bio <span class="hint">'+(isV?'What the video is and what you did':'What the work was and what you did')+'</span><textarea name="bio" rows="5">'+esc(it.bio)+'</textarea></label>'+
   '<label>'+lb[1]+' <span class="hint">Separate with commas</span><input name="tech" value="'+esc((it.tech||[]).join(', '))+'"></label>'+
   '<label>Links <span class="hint">One per line as Label | https://address</span><textarea name="links" rows="3" placeholder="Live site | https://example.com">'+esc((it.links||[]).map(function(l){return l.label+' | '+l.url}).join('\n'))+'</textarea></label>'+
-  (isD?'<label>Used on project <span class="hint">Optional</span><select name="projectId"><option value="">None</option>'+S.projects.map(function(p){return'<option value="'+esc(p.id)+'"'+(p.id===it.projectId?' selected':'')+'>'+esc(p.title)+'</option>'}).join('')+'</select></label>'+
-    '<label>Square tile display <span class="hint">Every tile on the site is the same size</span><select name="fit"><option value="fill"'+(it.fit!=='whole'?' selected':'')+'>Fill the square (crops if not square)</option><option value="whole"'+(it.fit==='whole'?' selected':'')+'>Show the whole image</option></select></label>':'')+
+  (isD?'<label>Used on project <span class="hint">Optional</span><select name="projectId"><option value="">None</option>'+S.projects.map(function(p){return'<option value="'+esc(p.id)+'"'+(p.id===it.projectId?' selected':'')+'>'+esc(p.title)+'</option>'}).join('')+'</select></label>':'')+
   '<label>'+(isV?'Thumbnail':'Image')+' <span class="hint">'+(isV?'Optional for YouTube links (the YouTube thumbnail is used). Landscape 16:9 works best.':it.image?'Choose a file only to replace the current one':'Required')+'</span><input type="file" name="img" accept="image/*"></label>'+
   '<img class="prev" id="prev" alt="" '+(th?'src="'+esc(th)+'"':'hidden')+'>'+
   '<label class="chk"><input type="checkbox" name="vis" style="width:auto"'+(it.visible!==false?' checked':'')+'> Show on my site</label>'+
@@ -126,7 +125,7 @@ $('#ef').onsubmit=function(e){
   f.links.value.split('\n').forEach(function(l){l=l.trim();if(!l)return;var p=l.split('|'),u=(p.length>1?p.slice(1).join('|'):p[0]).trim(),lb=p.length>1?p[0].trim():'';
     if(!/^https?:\/\//i.test(u)){bad=1;return}it.links.push({label:lb||u.replace(/^https?:\/\/(www\.)?/,'').split('/')[0],url:u})});
   if(bad)return say('#emsg','Each link must start with http:// or https://',1);
-  if(isD){it.projectId=f.projectId.value;it.fit=f.fit.value}
+  if(isD){it.projectId=f.projectId.value}
   if(isV){it.video=f.video.value.trim();if(!/^https?:\/\//i.test(it.video))return say('#emsg','The video link must start with http:// or https://',1)}
   it.visible=f.vis.checked;
   if(!it.id)it.id=slug(it.title);

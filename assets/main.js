@@ -110,7 +110,7 @@
   get('designs').then(function(a){
     if(!a.length)return;reveal('design');
     var g=document.getElementById('designs'),f=document.getElementById('filters'),cats=[],up=null;
-    a.forEach(function(it){if(it.category&&cats.indexOf(it.category)<0)cats.push(it.category);var s=tile(it,'dz'+(it.fit==='whole'?' whole':''));s.dataset.cat=it.category||'';rv(s,'z',(g.children.length%4)*90);g.appendChild(s)});
+    a.forEach(function(it){if(it.category&&cats.indexOf(it.category)<0)cats.push(it.category);var s=tile(it,'dz');s.dataset.cat=it.category||'';rv(s,'z',(g.children.length%4)*90);g.appendChild(s)});
     up=carousel(g);
     if(cats.length<2)return;
     ['All'].concat(cats).forEach(function(c,n){
@@ -126,10 +126,33 @@
     var g=document.getElementById('videos');a.forEach(function(it,i){var s=tile(it,'vz');rv(s,'z',(i%3)*90);g.appendChild(s)});carousel(g);
   }).catch(function(){});
 
-  // Static hosting has no server to receive the form, so open the visitor's mail app with the message filled in.
-  document.getElementById('form').addEventListener('submit',function(e){
-    e.preventDefault();var f=e.target;
-    var body='Name: '+f.first.value+' '+f.last.value+'\nEmail: '+f.email.value+'\n\n'+f.message.value;
-    location.href='mailto:ahmad0006arshad@gmail.com?subject='+encodeURIComponent('Portfolio enquiry from '+f.first.value)+'&body='+encodeURIComponent(body);
+  // Contact form. With a Web3Forms key in the form's data-web3forms-key attribute it sends the message
+  // itself (spam-checked); without a key it falls back to opening the visitor's mail app.
+  var f=document.getElementById('form'),key=f.getAttribute('data-web3forms-key'),stat=document.getElementById('fstat'),btn=f.querySelector('button');
+  function say(m,c){stat.textContent=m;stat.className='fstat '+(c||'')}
+  if(key){
+    var cap=false;
+    function loadCap(){if(cap)return;cap=true;var h=el('div','h-captcha');h.setAttribute('data-captcha','true');f.insertBefore(h,btn);var sc=document.createElement('script');sc.src='https://web3forms.com/client/script.js';sc.async=true;sc.defer=true;document.body.appendChild(sc)}
+    f.addEventListener('focusin',loadCap,{once:true});
+  }
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(!key){
+      var body='Name: '+f.first.value+' '+f.last.value+'\nEmail: '+f.email.value+'\n\n'+f.message.value;
+      location.href='mailto:ahmad0006arshad@gmail.com?subject='+encodeURIComponent('Portfolio enquiry from '+f.first.value)+'&body='+encodeURIComponent(body);return;
+    }
+    if(f.botcheck.checked)return;
+    var tok=f.querySelector('[name="h-captcha-response"]');
+    if(tok&&!tok.value){say('Please tick the “I am human” box first.','bad');return}
+    var data={access_key:key,subject:'Portfolio enquiry from '+f.first.value,from_name:'Portfolio website',name:f.first.value+' '+f.last.value,email:f.email.value,message:f.message.value,botcheck:''};
+    if(tok)data['h-captcha-response']=tok.value;
+    btn.disabled=true;say('Sending…');
+    fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)})
+      .then(function(r){return r.json()}).then(function(j){
+        if(!j.success)throw new Error(j.message||'failed');
+        f.reset();if(window.hcaptcha)try{hcaptcha.reset()}catch(x){}
+        say('Thank you! Your message was sent. I will get back to you soon.','ok');
+      }).catch(function(){say('Sorry, the message could not be sent. Please email me directly instead.','bad')})
+      .then(function(){btn.disabled=false});
   });
 })();

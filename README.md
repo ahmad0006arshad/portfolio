@@ -24,3 +24,6 @@ GitHub can't host large video files. Upload the video to YouTube or Vimeo (unlis
 
 ## Performance notes
 Fonts are self-hosted in `assets/fonts/` (no Google Fonts request). `robots.txt` keeps `/admin/` out of search results. Keep uploaded images reasonable; the admin already resizes them to 1400px wide and converts to WebP.
+
+## Contact form
+See `CONTACT-FORM-SETUP.md` to make the form send real emails with spam protection.
