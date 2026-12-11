@@ -18,7 +18,7 @@
   <a href="#top" class="brand"><img src="assets/img/logo.png" alt="Muhammad Ahmed" width="163" height="43"></a>
   <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
   <nav id="menu">
-    <a href="#about">About</a><a href="#services">Services</a><a href="#skills">Skills</a><a href="#portfolio">Portfolio</a><a href="#contact">Contact</a>
+    <a href="#about">About</a><a href="#services">Services</a><a href="#skills">Skills</a><a href="#portfolio">Portfolio</a><a href="#design" id="nav-design" hidden>Design</a><a href="#contact">Contact</a>
   </nav>
 </header>
 
@@ -105,14 +105,16 @@
     <h2>Portfolio</h2>
     <a class="arrow" href="#contact" aria-label="Get in touch"><svg viewBox="0 0 64 24"><path d="M2 12h58M50 3l10 9-10 9"/></svg></a>
   </div>
-  <div class="work">
-    <button class="shot" data-src="assets/img/graphic-design.webp" data-title="Pure Marketing Inc. — Graphic design, branding &amp; print"><img src="assets/img/graphic-design.webp" alt="Graphic design, branding and print services website" loading="lazy" width="900" height="1702"></button>
-    <button class="shot" data-src="assets/img/pediatric.webp" data-title="Pediatric psychologist for children &amp; families"><img src="assets/img/pediatric.webp" alt="Pediatric psychologist website" loading="lazy" width="900" height="2532"></button>
-    <button class="shot" data-src="assets/img/vitalerium.webp" data-title="Vitalerium Series — Sci-fi comic universe"><img src="assets/img/vitalerium.webp" alt="Vitalerium sci-fi comic series website" loading="lazy" width="454" height="2560"></button>
-    <button class="shot" data-src="assets/img/vending.webp" data-title="Smart vending machines for sale"><img src="assets/img/vending.webp" alt="Smart vending machines website" loading="lazy" width="823" height="2560"></button>
-    <button class="shot" data-src="assets/img/metrics.webp" data-title="MetricsMarketer — Fractional CMO"><img src="assets/img/metrics.webp" alt="MetricsMarketer fractional CMO website" loading="lazy" width="824" height="2560"></button>
-    <button class="shot" data-src="assets/img/precision.webp" data-title="Precision Pro Industrial — Industrial services"><img src="assets/img/precision.webp" alt="Precision Pro Industrial services website" loading="lazy" width="632" height="2560"></button>
+  <div class="work" id="work"></div>
+</section>
+
+<section class="designs-sec" id="design" hidden>
+  <div class="services-head">
+    <h2>Graphic Design</h2>
+    <p>Logos, brand work and photo edits.</p>
   </div>
+  <div class="filters" id="filters"></div>
+  <div class="designs" id="designs"></div>
 </section>
 
 <section class="contact" id="contact">
@@ -148,7 +150,7 @@
   <p class="copy">Copyright © 2026 Ahmed Arshad | Web Developer</p>
 </footer>
 
-<dialog id="lb"><button class="close" aria-label="Close">×</button><p id="lbt"></p><div class="lbimg"><img alt=""></div></dialog>
+<dialog id="lb"><button class="close" aria-label="Close">×</button><p id="lbt"></p><div class="lbbody"><div class="lbimg"><img alt=""></div><div class="lbinfo" id="lbi"></div></div></dialog>
 <script src="assets/main.js"></script>
 </body>
 </html>

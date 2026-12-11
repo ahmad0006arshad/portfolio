@@ -1,0 +1,74 @@
+[
+  {
+    "id": "graphic-design",
+    "title": "Pure Marketing Inc. — Graphic design, branding & print",
+    "category": "Website",
+    "bio": "",
+    "tech": [],
+    "image": "assets/img/graphic-design.webp",
+    "w": 900,
+    "h": 1702,
+    "links": [],
+    "visible": true
+  },
+  {
+    "id": "pediatric",
+    "title": "Pediatric psychologist for children & families",
+    "category": "Website",
+    "bio": "",
+    "tech": [],
+    "image": "assets/img/pediatric.webp",
+    "w": 900,
+    "h": 2532,
+    "links": [],
+    "visible": true
+  },
+  {
+    "id": "vitalerium",
+    "title": "Vitalerium Series — Sci-fi comic universe",
+    "category": "Website",
+    "bio": "",
+    "tech": [],
+    "image": "assets/img/vitalerium.webp",
+    "w": 454,
+    "h": 2560,
+    "links": [],
+    "visible": true
+  },
+  {
+    "id": "vending",
+    "title": "Smart vending machines for sale",
+    "category": "Website",
+    "bio": "",
+    "tech": [],
+    "image": "assets/img/vending.webp",
+    "w": 823,
+    "h": 2560,
+    "links": [],
+    "visible": true
+  },
+  {
+    "id": "metrics",
+    "title": "MetricsMarketer — Fractional CMO",
+    "category": "Website",
+    "bio": "",
+    "tech": [],
+    "image": "assets/img/metrics.webp",
+    "w": 824,
+    "h": 2560,
+    "links": [],
+    "visible": true
+  },
+  {
+    "id": "precision",
+    "title": "Precision Pro Industrial — Industrial services",
+    "category": "Website",
+    "bio": "",
+    "tech": [],
+    "image": "assets/img/precision.webp",
+    "w": 632,
+    "h": 2560,
+    "links": [],
+    "visible": true
+  }
+]

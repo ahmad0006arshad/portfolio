@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Portfolio admin</title>
+<link rel="icon" href="../assets/img/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<main id="login" class="box">
+  <h1>Portfolio admin</h1>
+  <p>Sign in with a GitHub token that can write to your portfolio repository. Without it, nothing on this page can change your site.</p>
+  <form id="lf">
+    <label>GitHub username<input id="owner" required></label>
+    <label>Repository<input id="repo" required></label>
+    <label>Branch<input id="branch" value="main" required></label>
+    <label>Access token<input id="tok" type="password" autocomplete="off" required></label>
+    <label class="chk"><input id="rem" type="checkbox"> Remember me on this device</label>
+    <button class="pri">Sign in</button>
+    <p id="lmsg" role="alert"></p>
+  </form>
+</main>
+
+<div id="app" hidden>
+  <header>
+    <h1>Portfolio admin</h1>
+    <div id="tabs" role="tablist"><button data-t="projects">Portfolio</button><button data-t="designs">Graphic design</button></div>
+    <span id="msg" role="status"></span>
+    <button id="pub" class="pri" disabled>Publish changes</button>
+    <button id="out">Sign out</button>
+  </header>
+  <section>
+    <div class="bar"><button id="add" class="pri">Add</button><label id="bulk" class="btn">Upload several images<input id="files" type="file" accept="image/*" multiple hidden></label></div>
+    <ul id="list"></ul>
+  </section>
+</div>
+
+<dialog id="dlg"><form id="ef"></form></dialog>
+<script src="admin.js"></script>
+</body>
+</html>
